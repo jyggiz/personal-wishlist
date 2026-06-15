@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# `netlify dev` runs Vite and the Functions/Blobs sandbox together.
+[dev]
+  command = "npm run dev"
+  targetPort = 5173
+  framework = "#custom"
+  autoLaunch = false
+
+# SPA fallback — the API (Functions 2.0 `config.path = /api/*`) is matched first.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
